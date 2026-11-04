@@ -56,6 +56,29 @@ HERE = Path(__file__).resolve().parent
 # Themes
 # ==========================================================================
 THEMES = {
+    "primary-light": {
+        "palette": {
+            "paper": "#FFFCEE", "paper_dark": "#F4EDCF", "ground": "#FBF5DC",
+            "street": "#FFFFFF", "street_line": "#3A4160", "lane": "#E8EDF7",
+            "plaza": "#FDF7DE", "plaza_dot": "#EFE3B4",
+            "park": "#BFE3A6", "park_light": "#D6EEC3", "park_line": "#5E9447", "path": "#FFFDF2",
+            "water": "#A9CDF5", "water_line": "#3D6FB8", "water_wave": "#DCEBFB",
+            "rail": "#3A4160", "tree": "#8FCB76", "tree_light": "#B7E09F", "tree_line": "#4C7F3A",
+            "ink": "#2E3450", "ink_soft": "#5E6584", "shadow": "#4A5272", "halo": "#FFFFFF",
+            "street_label": "#5A6386", "ribbon": "#E8524F", "ribbon_dark": "#BC3A38",
+            "ribbon_fold": "#8E2926", "ribbon_text": "#FFFFFF", "transit": "#2C62C9",
+            "bus": "#E8524F", "pill": "#FFFFFF",
+        },
+        "categories": {
+            "retail": ("Retail & Shops", "#FFE27A", "#9C7A00"),
+            "dining": ("Food, Drink & Hotels", "#FFA3A0", "#B8312D"),
+            "civic": ("Civic & Culture", "#9EC5FF", "#2353AE"),
+            "office": ("Offices", "#D3E3FA", "#4A6894"),
+            "residential": ("Residential & Mixed", "#FFD3CF", "#9C4B46"),
+        },
+        "ink_w": 1.5, "street_w": 1.6, "park_w": 2.2, "pill_w": 2.0,
+        "shadow": 0.18, "wobble": 0.45, "highlight": 0.25, "tint": 0.10,
+    },
     "vintage-souvenir": {
         "palette": {
             "paper": "#F4E8CE", "paper_dark": "#E9D9B6", "ground": "#E6D2A8",
@@ -1040,7 +1063,7 @@ def fit_text(text: str, role: str, size: float, max_w: float, spacing=0.0):
 class Options:
     width_px: int = 2400
     pad_m: float = 30.0
-    theme: str = "vintage-souvenir"
+    theme: str = "primary-light"
     rotate: str = "auto"
     n_landmarks: int = 14
     n_stores: int = 8
@@ -1983,7 +2006,7 @@ def parse_args(argv=None):
     ap.add_argument("--aspect", type=float, default=1.5, help="frame width/height for radius mode (default 1.5)")
     ap.add_argument("--output", type=Path, default=None,
                     help="output path; .svg and .png are written side by side (default output/{place_slug}.svg)")
-    ap.add_argument("--theme", choices=sorted(THEMES), default="vintage-souvenir")
+    ap.add_argument("--theme", choices=sorted(THEMES), default="primary-light")
     ap.add_argument("--title", default=None, help="banner text (default derived from the place)")
     ap.add_argument("--landmarks", type=int, default=14, help="number of top landmark callouts (default 14)")
     ap.add_argument("--stores", type=int, default=8,
