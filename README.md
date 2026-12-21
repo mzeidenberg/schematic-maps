@@ -23,7 +23,7 @@ Outputs go to `output/{place_slug}.svg|.png|.html`.
 | Option | Purpose |
 |---|---|
 | `--place` / `--point LAT,LON --radius M` | Where to map (geocoded name, or centre + radius) |
-| `--theme` | `primary-light` (default), `vintage-souvenir`, `pastel-storybook`, `minimal-ink` |
+| `--theme` | `primary-bright` (default), `primary-light`, `vintage-souvenir`, `pastel-storybook`, `minimal-ink` |
 | `--landmarks N`, `--stores N` | How many landmark / big-name store callouts |
 | `--highlight REGEX` | Force a named place into the callouts (repeatable) |
 | `--rotate auto\|none\|DEG` | Square up street grids (auto) or keep north-up |
